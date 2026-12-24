@@ -1,4 +1,4 @@
-import { del, get, head, issueSignedToken, presignUrl, put } from '@vercel/blob';
+import { BlobNotFoundError, del, get, head, issueSignedToken, presignUrl, put } from '@vercel/blob';
 import { AwsClient } from 'aws4fetch';
 import { createWriteStream } from 'node:fs';
 import { mkdir, open, rename, rm, stat, writeFile, type FileHandle } from 'node:fs/promises';
@@ -79,7 +79,7 @@ export async function fileSize(key: string): Promise<number | null> {
     const r = await s3().fetch(s3Url(key), { method: 'HEAD' });
     return r.ok ? Number(r.headers.get('content-length')) : null;
   }
-  if (usesBlob()) return head(checked(key)).then((b) => b.size, (e: unknown) => { if (e instanceof Error && e.name === 'BlobNotFoundError') return null; throw e; });
+  if (usesBlob()) return head(checked(key)).then((b) => b.size, (e: unknown) => { if (e instanceof BlobNotFoundError) return null; throw e; });
   return stat(file(key)).then((s) => s.size, () => null);
 }
 
