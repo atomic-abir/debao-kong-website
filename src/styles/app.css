@@ -1,0 +1,77 @@
+/* Additions the working site needs on top of the approved design. */
+img { height: auto; }
+figure, .g-grid button, .g-wall button { position: relative; }
+.langs a { display: inline-flex; align-items: center; justify-content: center; }
+.langs a:hover { color: var(--tx); }
+.head .langs a, .menu .langs a { min-width: 44px; min-height: 44px; }
+
+/* library */
+.track .tr-s { grid-column: 1 / -1; }
+
+/* film */
+.video { background: #000; aspect-ratio: 16/9; }
+.video .poster { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; transition: opacity .4s; }
+.video.begun .poster { opacity: 0; pointer-events: none; }
+.video iframe, .video .yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.video video { height: 100%; }
+.video .film-note { position: absolute; inset: auto 0 0; padding: 18px var(--g); background: rgba(9, 9, 9, .9); display: flex; gap: 8px 24px; flex-wrap: wrap; align-items: center; }
+
+/* player */
+.pfull { overscroll-behavior: contain; }
+.p-ctl .ib[data-mode=one] { position: relative; color: var(--gold); }
+.p-ctl .ib[data-mode=one]::after { content: "1"; position: absolute; right: 8px; top: 7px; font: 700 10px/1 var(--ui); }
+.p-ctl .ib[data-mode=all], .p-ctl .ib[aria-pressed=true] { color: var(--gold); }
+.pf-queue button { display: flex; align-items: center; gap: 14px; flex: 1; text-align: left; min-width: 0; }
+.pf-queue button span:first-of-type { display: grid; flex: 1; min-width: 0; }
+.pf-queue li[aria-current=true] b { color: var(--gold); }
+.pf-queue li img { width: 48px; height: 48px; object-fit: cover; }
+.pf-queue { overflow: auto; }
+.pf-id .tog[aria-pressed=true] svg path:first-child, .tog[data-a=fav][aria-pressed=true] { color: var(--gold); }
+
+/* lyrics */
+.ly-body li, .pf-ly li { transition: color .3s; }
+.ly-body ol[data-plain], .pf-ly ol[data-plain] { color: var(--tx); }
+
+/* album page */
+.setlist { padding: var(--sec) var(--g) 0; }
+.setlist h2, .prose h2 { font-size: clamp(44px, 5.6vw, 100px); margin-bottom: 28px; }
+.setlist li { display: grid; grid-template-columns: 56px 1fr auto auto; gap: 16px; align-items: center; border-top: 1px solid var(--line); padding: 14px 0; }
+.setlist li > a { font: 400 clamp(30px, 3vw, 52px)/1 var(--dis); text-transform: uppercase; }
+.setlist li > a:hover { color: var(--gold); }
+
+/* cards with pictures: more videos, related songs */
+.vgrid img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.related img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.vgrid b, .related b { color: var(--tx); }
+.vgrid a:hover b, .related a:hover b { color: var(--gold); }
+
+/* lightbox and share sheet */
+.lightbox .lb-img { min-height: 0; max-width: 100%; max-height: calc(100dvh - 130px); width: auto; height: auto; object-fit: contain; }
+.sheet .qr { background: #fff; padding: 14px; width: 220px; margin: 14px 0 0; }
+.sheet .qr svg { display: block; width: 100%; height: auto; }
+.shr :is(button, a) { min-height: 52px; width: 100%; text-align: left; font-weight: 600; display: flex; align-items: center; transition: color .2s, padding .35s var(--ease); }
+.shr a:hover { color: var(--gold); padding-left: 8px; }
+
+/* forms */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status[data-bad=true] { color: #ff8b98; }
+.btn:disabled { opacity: .6; cursor: progress; }
+.cd a.lnk { word-break: break-word; }
+
+/* running text pages */
+.prose { padding: 0 var(--g); }
+.prose .pt { font-size: clamp(64px, 9vw, 170px); }
+.prose article { max-width: 42em; margin-top: 48px; padding-bottom: var(--sec); }
+.prose article h2 { font: 700 21px/1.4 var(--ui); text-transform: none; letter-spacing: 0; margin: 36px 0 8px; }
+.prose article p { color: #cfccc6; margin-bottom: 14px; }
+.prose .pend { margin-top: 24px; }
+@media (max-width: 640px) { .prose .pt { font-size: 19vw; } .setlist li { grid-template-columns: 48px 1fr auto; } .setlist li > .t { display: none; } }
+
+/* page change: a short fade, the player stays still */
+.page { animation: page .45s ease-out; }
+@keyframes page { from { opacity: 0; } }
+
+/* covers in one row start at the same height, and the last buttons keep clear of the footer */
+.library[data-v=grid] .track { align-content: start; }
+.library[data-v=grid] { padding-bottom: clamp(32px, 4vw, 64px); }
+.next { text-wrap: balance; }
