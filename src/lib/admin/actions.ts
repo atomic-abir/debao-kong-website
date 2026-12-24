@@ -13,7 +13,7 @@ import * as t from '../db/schema';
 import { sniff, typeForExt, typeForMime } from '../file-types';
 import { checkPassword, hashPassword, MIN_PASSWORD } from '../password';
 import { allow, clearLimit, clientIp } from '../rate-limit';
-import { deleteFile, fileSize, isKey, putFile, readAll, readHead, signedUpload, usesS3 } from '../storage';
+import { deleteFile, fileSize, isKey, putFile, readAll, readHead, signedUpload, usesCloud } from '../storage';
 import { filesOf, rowsOf, TABLES, usage, type FileInfo } from './data';
 import { COLLECTIONS, DOCS, eachMedia, fieldsOf, isCollection, isDocKey, type Row } from './defs';
 import { check, slugify } from './validate';
@@ -152,7 +152,7 @@ export async function startUpload(mime: string, size: number): Promise<Target> {
   if (!type) return { ok: false, message: `This kind of file cannot be used. ${TYPES}` };
   if (!(size > 0) || size > type.limit) return { ok: false, message: `This file is too large. The limit is ${Math.round(type.limit / 1048576)} MB.` };
   const key = `${randomUUID()}.${type.ext}`;
-  return { ok: true, key, mime: type.mime, url: usesS3() ? await signedUpload(key, type.mime) : `/api/admin/upload?key=${key}` };
+  return { ok: true, key, mime: type.mime, url: usesCloud() ? await signedUpload(key, type.mime, type.limit) : `/api/admin/upload?key=${key}` };
 }
 
 export async function finishUpload(key: string, name: string, duration: number | null): Promise<{ ok: true; file: FileInfo } | { ok: false; message: string }> {

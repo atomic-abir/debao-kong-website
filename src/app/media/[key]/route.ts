@@ -13,6 +13,8 @@ async function serve(req: Request, { params }: { params: Promise<{ key: string }
   });
   if (range === 'bad') { headers.set('content-range', `bytes */${size}`); headers.delete('cache-control'); return new Response(null, { status: 416, headers }); }
   headers.set('content-length', String(range ? range.end - range.start + 1 : size));
+  // Vercel keeps whole pictures near visitors, for a day so that a deleted one does not stay for long.
+  if (!range && type.kind === 'image') headers.set('vercel-cdn-cache-control', 'max-age=86400');
   if (range) headers.set('content-range', `bytes ${range.start}-${range.end}/${size}`);
   if (!body) return new Response(null, { status: range ? 206 : 200, headers });
   const file = await readFileRange(key, range ?? undefined);

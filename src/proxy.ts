@@ -1,14 +1,16 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 function policy(nonce: string) {
-  const dev = process.env.NODE_ENV === 'development', s3 = process.env.S3_ENDPOINT ? new URL(process.env.S3_ENDPOINT).origin : '';
+  const dev = process.env.NODE_ENV === 'development', { S3_ENDPOINT, S3_ACCESS_KEY_ID, BLOB_STORE_ID, BLOB_READ_WRITE_TOKEN } = process.env;
+  // Where the dashboard sends uploads.
+  const uploads = S3_ENDPOINT && S3_ACCESS_KEY_ID ? new URL(S3_ENDPOINT).origin : BLOB_STORE_ID || BLOB_READ_WRITE_TOKEN ? 'https://vercel.com' : '';
   return [
     `default-src 'self'`,
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
     `style-src 'self' 'unsafe-inline'`,
     `img-src 'self' data: blob: https://i.ytimg.com https://www.google-analytics.com`,
     `font-src 'self'`, `media-src 'self' blob:`,
-    `connect-src 'self' https://plausible.io https://*.google-analytics.com https://www.googletagmanager.com ${s3}`.trim(),
+    `connect-src 'self' https://plausible.io https://*.google-analytics.com https://www.googletagmanager.com ${uploads}`.trim(),
     `frame-src https://www.youtube-nocookie.com https://www.youtube.com`,
     `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`,
   ].join('; ');

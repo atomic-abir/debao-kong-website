@@ -2,11 +2,11 @@
 
 Music site in English, Bangla and Simplified Chinese, with a player that keeps playing from page to page and a private dashboard for all content.
 
-Built with Next.js, TypeScript and PostgreSQL. Files can live in any S3-compatible storage.
+Built with Next.js, TypeScript and PostgreSQL. Files can live in Vercel Blob or any S3-compatible storage.
 
 ## Try it on your computer
 
-You need Node.js 20.9 or newer. No database or storage account is needed: both are kept in this folder (`data` and `storage`).
+You need Node.js 22 or newer. No database or storage account is needed: both are kept in this folder (`data` and `storage`).
 
 1. Copy `.env.example` to `.env` and write your email after `ADMIN_EMAIL=`.
 2. Install, prepare and build:
@@ -53,10 +53,10 @@ Forgot the password? Stop the site and run `npm run setup -- --reset-password`.
 
 ## Put it online
 
-The site needs three things: a place to run Next.js, a PostgreSQL database, and S3-compatible storage. Vercel with Supabase is one pair that provides all three.
+The site needs three things: a place to run Next.js, a PostgreSQL database, and file storage: Vercel Blob or any S3-compatible service. Vercel with Supabase is one pair that provides all three.
 
 1. **Database.** Create it and copy its connection address. On Supabase use the "Transaction pooler" address and add `?sslmode=require` at its end.
-2. **Storage.** Create a private bucket and an access key with read and write rights.
+2. **Storage.** On Vercel, create a private Blob store and connect it to the project: its settings appear by themselves, and step 3 is not needed. Elsewhere, create a private S3 bucket and an access key with read and write rights.
 3. **Allow uploads from your site.** In the bucket's CORS settings allow the method `PUT` and the header `content-type` from your site's address. Some services allow this already.
 4. **Settings.** Give the hosting service every value from `.env.example` that applies. `SITE_URL` is your real address, such as `https://example.com`.
 5. **First run.** On Vercel nothing more is needed: every deployment first runs `npm run setup`, which creates the tables, uploads the supplied files and creates your login, and later leaves your content as it is. Elsewhere, put the same values in `.env` on your computer and run `npm run setup` once.

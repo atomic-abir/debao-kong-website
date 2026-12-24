@@ -11,7 +11,7 @@ import { closeDb, db } from '../src/lib/db';
 import * as t from '../src/lib/db/schema';
 import { typeForExt } from '../src/lib/file-types';
 import { hashPassword, MIN_PASSWORD } from '../src/lib/password';
-import { putFile, usesS3 } from '../src/lib/storage-core';
+import { putFile, usesCloud } from '../src/lib/storage-core';
 import { ARTIST, documents, FILES, FORMAT, galleryItems, label, scenes, SONG_TEXT, VIDEO_TEXT, YOUTUBE_VIDEO } from './seed-data';
 
 if (existsSync('.env')) process.loadEnvFile('.env');
@@ -55,7 +55,7 @@ async function content() {
     await tx.insert(t.docs).values(Object.entries(d).map(([key, data]) => ({ key, data })));
   });
   await rm('.next/cache/fetch-cache', { recursive: true, force: true }); // pages remembered from an earlier database
-  console.log(`Added the supplied content and ${rows.length} files (${usesS3() ? 'cloud storage' : 'local folder'}).`);
+  console.log(`Added the supplied content and ${rows.length} files (${usesCloud() ? 'cloud storage' : 'local folder'}).`);
 }
 
 async function administrator() {
@@ -74,7 +74,7 @@ async function administrator() {
 }
 
 async function main() {
-  if (process.env.VERCEL && !usesS3()) throw new Error('Set S3_ENDPOINT, S3_BUCKET, S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY in the project settings, then deploy again.');
+  if (process.env.VERCEL && !usesCloud()) throw new Error('Connect a Vercel Blob store to the project, or fill in every S3_ setting, then deploy again.');
   await migrations();
   await content();
   await administrator();
